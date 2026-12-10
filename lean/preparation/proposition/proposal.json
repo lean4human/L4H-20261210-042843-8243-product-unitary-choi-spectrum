@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of positive integers $n_1,n_2$ and all $\\lambda_{01},\\lambda_{10},\\lambda_{11}\\in\\mathbb C$, define a unital product-unitary-equivariant map $\\Phi$ on $M_{n_1}(\\mathbb C)\\otimes M_{n_2}(\\mathbb C)$ by",
+      "id": "quantifiers",
+      "lean_fragment": "  ∀ n₁ n₂ : ℕ, 1 ≤ n₁ → 1 ≤ n₂ → ∀ l₀₁ l₁₀ l₁₁ : ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_i(X)=\\frac{\\operatorname{tr}(X)}{n_i}I_{n_i},\\qquad Q_i=\\operatorname{id}-D_i,",
+      "id": "local-projections",
+      "lean_fragment": "noncomputable def puChoiDepolarizingPart (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  (A.trace / n) • (1 : Matrix (Fin n) (Fin n) ℂ)\n\n/-- The projection onto the traceless matrices in a single factor. -/\nnoncomputable def puChoiTracelessPart (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  A - puChoiDepolarizingPart n A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Phi=D_1\\otimes D_2+\\lambda_{01}D_1\\otimes Q_2+\n\\lambda_{10}Q_1\\otimes D_2+\\lambda_{11}Q_1\\otimes Q_2.",
+      "id": "sector-action",
+      "lean_fragment": "noncomputable def puChoiImageOnUnit (n₁ n₂ : ℕ) (l₀₁ l₁₀ l₁₁ : ℂ)\n    (p q : Fin n₁ × Fin n₂) : Matrix (Fin n₁ × Fin n₂) (Fin n₁ × Fin n₂) ℂ :=\n  let A := Matrix.single p.1 q.1 (1 : ℂ)\n  let B := Matrix.single p.2 q.2 (1 : ℂ)\n  (puChoiDepolarizingPart n₁ A ⊗ₖ puChoiDepolarizingPart n₂ B) +\n    l₀₁ • (puChoiDepolarizingPart n₁ A ⊗ₖ puChoiTracelessPart n₂ B) +\n    l₁₀ • (puChoiTracelessPart n₁ A ⊗ₖ puChoiDepolarizingPart n₂ B) +\n    l₁₁ • (puChoiTracelessPart n₁ A ⊗ₖ puChoiTracelessPart n₂ B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the standard matrix units $E_{pq}$ indexed by pairs in $\\{1,\\ldots,n_1\\}\\times\\{1,\\ldots,n_2\\}$, use the unnormalized Choi matrix\n\n$$\nC_\\Phi=\\sum_{p,q}E_{pq}\\otimes\\Phi(E_{pq}).\n$$",
+      "id": "choi-matrix",
+      "lean_fragment": "    (∑ p : Fin n₁ × Fin n₂, ∑ q : Fin n₁ × Fin n₂,\n        Matrix.single p q (1 : ℂ) ⊗ₖ puChoiImageOnUnit n₁ n₂ l₀₁ l₁₀ l₁₁ p q).charpoly =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "e_1&=\\frac{1+b\\lambda_{01}+a\\lambda_{10}+ab\\lambda_{11}}{n_1n_2},\\\\",
+      "id": "root-e1",
+      "lean_fragment": "      (X - C ((1 + ((n₂ : ℂ) ^ 2 - 1) * l₀₁ + ((n₁ : ℂ) ^ 2 - 1) * l₁₀ +\n          ((n₁ : ℂ) ^ 2 - 1) * ((n₂ : ℂ) ^ 2 - 1) * l₁₁) / ((n₁ : ℂ) * n₂))) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "e_2&=\\frac{1+b\\lambda_{01}-\\lambda_{10}-b\\lambda_{11}}{n_1n_2},\\\\",
+      "id": "root-e2",
+      "lean_fragment": "      (X - C ((1 + ((n₂ : ℂ) ^ 2 - 1) * l₀₁ - l₁₀ - ((n₂ : ℂ) ^ 2 - 1) * l₁₁) /\n          ((n₁ : ℂ) * n₂))) ^ (n₁ ^ 2 - 1) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "e_3&=\\frac{1-\\lambda_{01}+a\\lambda_{10}-a\\lambda_{11}}{n_1n_2},\\\\",
+      "id": "root-e3",
+      "lean_fragment": "      (X - C ((1 - l₀₁ + ((n₁ : ℂ) ^ 2 - 1) * l₁₀ - ((n₁ : ℂ) ^ 2 - 1) * l₁₁) /\n          ((n₁ : ℂ) * n₂))) ^ (n₂ ^ 2 - 1) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "e_4&=\\frac{1-\\lambda_{01}-\\lambda_{10}+\\lambda_{11}}{n_1n_2}.",
+      "id": "root-e4",
+      "lean_fragment": "      (X - C ((1 - l₀₁ - l₁₀ + l₁₁) / ((n₁ : ℂ) * n₂))) ^ ((n₁ ^ 2 - 1) * (n₂ ^ 2 - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the characteristic-polynomial identity\n\n$$\n\\operatorname{charpoly}(C_\\Phi)(t)\n=(t-e_1)(t-e_2)^a(t-e_3)^b(t-e_4)^{ab}.\n$$\n\nThis records the four spectral contributions with algebraic multiplicities $1,a,b,ab$. Coincident values contribute to the same root, and a factor with exponent zero contributes nothing.",
+      "id": "characteristic-polynomial",
+      "lean_fragment": "    (∑ p : Fin n₁ × Fin n₂, ∑ q : Fin n₁ × Fin n₂,\n        Matrix.single p q (1 : ℂ) ⊗ₖ puChoiImageOnUnit n₁ n₂ l₀₁ l₁₀ l₁₁ p q).charpoly =\n      (X - C ((1 + ((n₂ : ℂ) ^ 2 - 1) * l₀₁ + ((n₁ : ℂ) ^ 2 - 1) * l₁₀ +\n          ((n₁ : ℂ) ^ 2 - 1) * ((n₂ : ℂ) ^ 2 - 1) * l₁₁) / ((n₁ : ℂ) * n₂))) *\n      (X - C ((1 + ((n₂ : ℂ) ^ 2 - 1) * l₀₁ - l₁₀ - ((n₂ : ℂ) ^ 2 - 1) * l₁₁) /\n          ((n₁ : ℂ) * n₂))) ^ (n₁ ^ 2 - 1) *\n      (X - C ((1 - l₀₁ + ((n₁ : ℂ) ^ 2 - 1) * l₁₀ - ((n₁ : ℂ) ^ 2 - 1) * l₁₁) /\n          ((n₁ : ℂ) * n₂))) ^ (n₂ ^ 2 - 1) *\n      (X - C ((1 - l₀₁ - l₁₀ + l₁₁) / ((n₁ : ℂ) * n₂))) ^ ((n₁ ^ 2 - 1) * (n₂ ^ 2 - 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-68073f3ae9bb3a64d9f1ae5292bdf8ec6f7ad283",
+  "reading": {
+    "en": {
+      "contribution": "The target gives one characteristic-polynomial identity for all positive dimensions and complex weights, including coincident roots and one-dimensional factors.",
+      "credit": "A. García-Velo and A. Ibort give the four small dimension cases in Lemma V.8 and propose the general spectrum in Remark V.2. The fixed TrureTuring declaration proves the registered extension.",
+      "motivation": "For real weights and two factors of dimension at least two, the Choi spectrum yields four explicit linear inequalities for complete positivity by Choi’s criterion.",
+      "statement": "For every pair of positive integers $n_1,n_2$ and all $\\lambda_{01},\\lambda_{10},\\lambda_{11}\\in\\mathbb C$, define a unital product-unitary-equivariant map $\\Phi$ on $M_{n_1}(\\mathbb C)\\otimes M_{n_2}(\\mathbb C)$ by\n\n$$\nD_i(X)=\\frac{\\operatorname{tr}(X)}{n_i}I_{n_i},\\qquad Q_i=\\operatorname{id}-D_i,\n$$\n$$\n\\Phi=D_1\\otimes D_2+\\lambda_{01}D_1\\otimes Q_2+\n\\lambda_{10}Q_1\\otimes D_2+\\lambda_{11}Q_1\\otimes Q_2.\n$$\n\nFor the standard matrix units $E_{pq}$ indexed by pairs in $\\{1,\\ldots,n_1\\}\\times\\{1,\\ldots,n_2\\}$, use the unnormalized Choi matrix\n\n$$\nC_\\Phi=\\sum_{p,q}E_{pq}\\otimes\\Phi(E_{pq}).\n$$\n\nPut $a=n_1^2-1$ and $b=n_2^2-1$. Define\n\n$$\n\\begin{aligned}\ne_1&=\\frac{1+b\\lambda_{01}+a\\lambda_{10}+ab\\lambda_{11}}{n_1n_2},\\\\\ne_2&=\\frac{1+b\\lambda_{01}-\\lambda_{10}-b\\lambda_{11}}{n_1n_2},\\\\\ne_3&=\\frac{1-\\lambda_{01}+a\\lambda_{10}-a\\lambda_{11}}{n_1n_2},\\\\\ne_4&=\\frac{1-\\lambda_{01}-\\lambda_{10}+\\lambda_{11}}{n_1n_2}.\n\\end{aligned}\n$$\n\nProve the characteristic-polynomial identity\n\n$$\n\\operatorname{charpoly}(C_\\Phi)(t)\n=(t-e_1)(t-e_2)^a(t-e_3)^b(t-e_4)^{ab}.\n$$\n\nThis records the four spectral contributions with algebraic multiplicities $1,a,b,ab$. Coincident values contribute to the same root, and a factor with exponent zero contributes nothing.",
+      "title": "Choi spectrum of product-unitary-equivariant maps (García-Velo–Ibort, Remark V.2)"
+    },
+    "zh": {
+      "contribution": "把一般正维数和复系数下的谱写成一个特征多项式恒等式，并通过指数处理谱值重合与一维因子。",
+      "credit": "A. García-Velo 与 A. Ibort 在引理 V.8 给出四组小维数公式，并在评注 V.2 猜想一般谱。固定的 TrureTuring 声明证明所登记的推广。",
+      "motivation": "在系数为实数且两个因子维数均至少为二时，Choi 谱通过 Choi 判据给出完全正性的四条显式线性不等式。",
+      "statement": "对任意正整数 $n_1,n_2$ 和任意 $\\lambda_{01},\\lambda_{10},\\lambda_{11}\\in\\mathbb C$，在 $M_{n_1}(\\mathbb C)\\otimes M_{n_2}(\\mathbb C)$ 上定义保单位元的乘积酉等变映射 $\\Phi$。\n\n$$\nD_i(X)=\\frac{\\operatorname{tr}(X)}{n_i}I_{n_i},\\qquad Q_i=\\operatorname{id}-D_i,\n$$\n$$\n\\Phi=D_1\\otimes D_2+\\lambda_{01}D_1\\otimes Q_2+\n\\lambda_{10}Q_1\\otimes D_2+\\lambda_{11}Q_1\\otimes Q_2.\n$$\n\n以 $\\{1,\\ldots,n_1\\}\\times\\{1,\\ldots,n_2\\}$ 中的指标对为下标，记标准矩阵单位为 $E_{pq}$，取未归一化的 Choi 矩阵\n\n$$\nC_\\Phi=\\sum_{p,q}E_{pq}\\otimes\\Phi(E_{pq}).\n$$\n\n令 $a=n_1^2-1$、$b=n_2^2-1$，并定义\n\n$$\n\\begin{aligned}\ne_1&=\\frac{1+b\\lambda_{01}+a\\lambda_{10}+ab\\lambda_{11}}{n_1n_2},\\\\\ne_2&=\\frac{1+b\\lambda_{01}-\\lambda_{10}-b\\lambda_{11}}{n_1n_2},\\\\\ne_3&=\\frac{1-\\lambda_{01}+a\\lambda_{10}-a\\lambda_{11}}{n_1n_2},\\\\\ne_4&=\\frac{1-\\lambda_{01}-\\lambda_{10}+\\lambda_{11}}{n_1n_2}.\n\\end{aligned}\n$$\n\n证明下列特征多项式恒等式。\n\n$$\n\\operatorname{charpoly}(C_\\Phi)(t)\n=(t-e_1)(t-e_2)^a(t-e_3)^b(t-e_4)^{ab}.\n$$\n\n四个谱值分别贡献代数重数 $1,a,b,ab$。谱值重合时重数相加，指数为零的因子不贡献根。",
+      "title": "乘积酉等变映射的 Choi 谱（García-Velo–Ibort 评注 V.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042843-8243-product-unitary-choi-spectrum",
+  "review_scope": {
+    "boundary_cases": "A one-dimensional factor has zero traceless component and zero corresponding exponents. Coincident roots add multiplicities. Equal dimensions are allowed.",
+    "correspondence": {
+      "conclusion": "The four factors use the roots from Eqs. (38)–(41) and respective exponents 1, n₁² − 1, n₂² − 1 and (n₁² − 1)(n₂² − 1).",
+      "correspondence": "Product matrix units correspond to Matrix.single on Fin n₁ × Fin n₂. Lean builds the same Choi matrix and uses Polynomial.X and Polynomial.C to state the factorization.",
+      "definitions": "Eqs. (27)–(31) and Theorem V.6 specify the scalar and traceless sectors. The matrix-unit sum before Eq. (37) on p. 28 fixes the unnormalized Choi matrix.",
+      "hypotheses": "The dimensions are positive and the three sector weights are arbitrary complex numbers, with scalar-scalar weight fixed at one. The paper uses real weights in its Hermiticity-preserving setting.",
+      "reviewer": "site-review-XQcpUJOIBaY09dX700Vf2NUm_c7HosEDvUwbdTStz_w",
+      "scope": "The target records the positive direction of Remark V.2 as a characteristic-polynomial identity. The fixed TrureTuring claim explicitly includes arbitrary complex weights and dimension one.",
+      "source_statement": "Remark V.2 on p. 32 conjectures the four Choi eigenvalues of Eqs. (38)–(41), with the respective multiplicities in Lemma V.8 on p. 29."
+    },
+    "dependencies": "The frozen Target imports Mathlib for matrices, Kronecker products, finite sums and characteristic polynomials. The candidate solution uses the pinned TrureTuring result and MatrixMap.kron_def.",
+    "domains": "Both dimensions are natural numbers at least one. Matrices and all three free weights are complex. The Choi matrix has order (n₁n₂)².",
+    "nonvacuity": "Dimensions n₁ = n₂ = 2 and all three weights zero are permitted. In all positive dimensions the scalar-scalar projection sends the full identity to itself.",
+    "preparer": "site-publication-68073f3ae9bb3a64d9f1ae5292bdf8ec6f7ad283",
+    "reviewer": "site-review-XQcpUJOIBaY09dX700Vf2NUm_c7HosEDvUwbdTStz_w",
+    "source_sha256": "860fa570c5685146070344172ba2e4d16a3702673f533d2c85d0f543a3ed5f0d",
+    "target_digest": "43ab8c4d1426a3d5e82ddbc84946bbd0021600e3b4a7ed0dd8ae39312e45bb3d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. García-Velo",
+      "A. Ibort"
+    ],
+    "locator": "§ V.C, Remark V.2, printed and PDF p. 32, conjectures the formulas in Lemma V.8, Eqs. (38)–(41), p. 29.",
+    "path": "README.md",
+    "prior_credit": "García-Velo and Ibort give the four spectral values and multiplicities for n₁,n₂ ∈ {2,3} in Lemma V.8 and conjecture their extension in Remark V.2. The pinned TrureTuring declaration proves the characteristic-polynomial identity for all positive factor dimensions and complex coefficients.",
+    "revision": "68073f3ae9bb3a64d9f1ae5292bdf8ec6f7ad283",
+    "sha256": "860fa570c5685146070344172ba2e4d16a3702673f533d2c85d0f543a3ed5f0d"
+  },
+  "source_digest": "860fa570c5685146070344172ba2e4d16a3702673f533d2c85d0f543a3ed5f0d",
+  "sources": {
+    "README.md": {
+      "sha256": "860fa570c5685146070344172ba2e4d16a3702673f533d2c85d0f543a3ed5f0d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Polynomial\nopen scoped BigOperators Kronecker\n\n/-- The projection onto the scalar matrices in a single factor. -/\nnoncomputable def puChoiDepolarizingPart (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  (A.trace / n) • (1 : Matrix (Fin n) (Fin n) ℂ)\n\n/-- The projection onto the traceless matrices in a single factor. -/\nnoncomputable def puChoiTracelessPart (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  A - puChoiDepolarizingPart n A\n\n/-- The image of a product matrix unit under the four weighted sector projections. -/\nnoncomputable def puChoiImageOnUnit (n₁ n₂ : ℕ) (l₀₁ l₁₀ l₁₁ : ℂ)\n    (p q : Fin n₁ × Fin n₂) : Matrix (Fin n₁ × Fin n₂) (Fin n₁ × Fin n₂) ℂ :=\n  let A := Matrix.single p.1 q.1 (1 : ℂ)\n  let B := Matrix.single p.2 q.2 (1 : ℂ)\n  (puChoiDepolarizingPart n₁ A ⊗ₖ puChoiDepolarizingPart n₂ B) +\n    l₀₁ • (puChoiDepolarizingPart n₁ A ⊗ₖ puChoiTracelessPart n₂ B) +\n    l₁₀ • (puChoiTracelessPart n₁ A ⊗ₖ puChoiDepolarizingPart n₂ B) +\n    l₁₁ • (puChoiTracelessPart n₁ A ⊗ₖ puChoiTracelessPart n₂ B)\n\n/-- Remark V.2 and Lemma V.8 of García-Velo and Ibort, expressed with algebraic multiplicities. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n₁ n₂ : ℕ, 1 ≤ n₁ → 1 ≤ n₂ → ∀ l₀₁ l₁₀ l₁₁ : ℂ,\n    (∑ p : Fin n₁ × Fin n₂, ∑ q : Fin n₁ × Fin n₂,\n        Matrix.single p q (1 : ℂ) ⊗ₖ puChoiImageOnUnit n₁ n₂ l₀₁ l₁₀ l₁₁ p q).charpoly =\n      (X - C ((1 + ((n₂ : ℂ) ^ 2 - 1) * l₀₁ + ((n₁ : ℂ) ^ 2 - 1) * l₁₀ +\n          ((n₁ : ℂ) ^ 2 - 1) * ((n₂ : ℂ) ^ 2 - 1) * l₁₁) / ((n₁ : ℂ) * n₂))) *\n      (X - C ((1 + ((n₂ : ℂ) ^ 2 - 1) * l₀₁ - l₁₀ - ((n₂ : ℂ) ^ 2 - 1) * l₁₁) /\n          ((n₁ : ℂ) * n₂))) ^ (n₁ ^ 2 - 1) *\n      (X - C ((1 - l₀₁ + ((n₁ : ℂ) ^ 2 - 1) * l₁₀ - ((n₁ : ℂ) ^ 2 - 1) * l₁₁) /\n          ((n₁ : ℂ) * n₂))) ^ (n₂ ^ 2 - 1) *\n      (X - C ((1 - l₀₁ - l₁₀ + l₁₁) / ((n₁ : ℂ) * n₂))) ^ ((n₁ ^ 2 - 1) * (n₂ ^ 2 - 1))\n",
+    "state": "preparing",
+    "target_digest": "43ab8c4d1426a3d5e82ddbc84946bbd0021600e3b4a7ed0dd8ae39312e45bb3d"
+  },
+  "target_id": "proposition"
+}
