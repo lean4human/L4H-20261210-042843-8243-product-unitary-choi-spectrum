@@ -24,6 +24,30 @@
           "value": "系数为实数且两个因子维数均至少为二时，由 Choi 判据，四个谱值给出判断完全正性的四条显式线性不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "A one-dimensional factor has zero traceless component and zero corresponding exponents. Coincident roots add multiplicities. Equal dimensions are allowed.",
+        "correspondence": {
+          "conclusion": "The four factors use the roots from Eqs. (38)–(41) and respective exponents 1, n₁² − 1, n₂² − 1 and (n₁² − 1)(n₂² − 1).",
+          "correspondence": "Product matrix units correspond to Matrix.single on Fin n₁ × Fin n₂. Lean builds the same Choi matrix and uses Polynomial.X and Polynomial.C to state the factorization.",
+          "definitions": "Eqs. (27)–(31) and Theorem V.6 specify the scalar and traceless sectors. The matrix-unit sum before Eq. (37) on p. 28 fixes the unnormalized Choi matrix.",
+          "hypotheses": "The dimensions are positive and the three sector weights are arbitrary complex numbers, with scalar-scalar weight fixed at one. The paper uses real weights in its Hermiticity-preserving setting.",
+          "reviewer": "site-review-XQcpUJOIBaY09dX700Vf2NUm_c7HosEDvUwbdTStz_w",
+          "scope": "The target records the positive direction of Remark V.2 as a characteristic-polynomial identity. The fixed TrureTuring claim explicitly includes arbitrary complex weights and dimension one.",
+          "source_statement": "Remark V.2 on p. 32 conjectures the four Choi eigenvalues of Eqs. (38)–(41), with the respective multiplicities in Lemma V.8 on p. 29."
+        },
+        "dependencies": "The frozen Target imports Mathlib for matrices, Kronecker products, finite sums and characteristic polynomials. The candidate solution uses the pinned TrureTuring result and MatrixMap.kron_def.",
+        "domains": "Both dimensions are natural numbers at least one. Matrices and all three free weights are complex. The Choi matrix has order (n₁n₂)².",
+        "evidence": {
+          "audit_sha256": "3b5351c4dc08913466b02b4422701aa936018a5486a1e9312a61fe4a57050a75",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eccedbb8caaf50f532469afc9778ca7b50ae5effd16c492d24276007db2a2b23"
+        },
+        "nonvacuity": "Dimensions n₁ = n₂ = 2 and all three weights zero are permitted. In all positive dimensions the scalar-scalar projection sends the full identity to itself.",
+        "preparer": "site-publication-68073f3ae9bb3a64d9f1ae5292bdf8ec6f7ad283",
+        "reviewer": "site-review-XQcpUJOIBaY09dX700Vf2NUm_c7HosEDvUwbdTStz_w",
+        "source_sha256": "860fa570c5685146070344172ba2e4d16a3702673f533d2c85d0f543a3ed5f0d",
+        "target_digest": "43ab8c4d1426a3d5e82ddbc84946bbd0021600e3b4a7ed0dd8ae39312e45bb3d"
+      },
       "source": {
         "authors": [
           "A. García-Velo",
@@ -35,7 +59,7 @@
         "revision": "68073f3ae9bb3a64d9f1ae5292bdf8ec6f7ad283",
         "sha256": "860fa570c5685146070344172ba2e4d16a3702673f533d2c85d0f543a3ed5f0d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "43ab8c4d1426a3d5e82ddbc84946bbd0021600e3b4a7ed0dd8ae39312e45bb3d"
     }
   }
