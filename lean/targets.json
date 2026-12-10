@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042843-8243-product-unitary-choi-spectrum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of positive integers $n_1,n_2$ and all $\\lambda_{01},\\lambda_{10},\\lambda_{11}\\in\\mathbb C$, define a unital product-unitary-equivariant map $\\Phi$ on $M_{n_1}(\\mathbb C)\\otimes M_{n_2}(\\mathbb C)$ by\n\n$$\nD_i(X)=\\frac{\\operatorname{tr}(X)}{n_i}I_{n_i},\\qquad Q_i=\\operatorname{id}-D_i,\n$$\n$$\n\\Phi=D_1\\otimes D_2+\\lambda_{01}D_1\\otimes Q_2+\n\\lambda_{10}Q_1\\otimes D_2+\\lambda_{11}Q_1\\otimes Q_2.\n$$\n\nFor the standard matrix units $E_{pq}$ indexed by pairs in $\\{1,\\ldots,n_1\\}\\times\\{1,\\ldots,n_2\\}$, use the unnormalized Choi matrix\n\n$$\nC_\\Phi=\\sum_{p,q}E_{pq}\\otimes\\Phi(E_{pq}).\n$$\n\nPut $a=n_1^2-1$ and $b=n_2^2-1$. Define\n\n$$\n\\begin{aligned}\ne_1&=\\frac{1+b\\lambda_{01}+a\\lambda_{10}+ab\\lambda_{11}}{n_1n_2},\\\\\ne_2&=\\frac{1+b\\lambda_{01}-\\lambda_{10}-b\\lambda_{11}}{n_1n_2},\\\\\ne_3&=\\frac{1-\\lambda_{01}+a\\lambda_{10}-a\\lambda_{11}}{n_1n_2},\\\\\ne_4&=\\frac{1-\\lambda_{01}-\\lambda_{10}+\\lambda_{11}}{n_1n_2}.\n\\end{aligned}\n$$\n\nProve the characteristic-polynomial identity\n\n$$\n\\operatorname{charpoly}(C_\\Phi)(t)\n=(t-e_1)(t-e_2)^a(t-e_3)^b(t-e_4)^{ab}.\n$$\n\nThis records the four spectral contributions with algebraic multiplicities $1,a,b,ab$. Coincident values contribute to the same root, and a factor with exponent zero contributes nothing.",
+          "title": "Choi spectrum of product-unitary-equivariant maps (García-Velo–Ibort, Remark V.2)",
+          "value": "For real coefficients and both factor dimensions at least two, the four spectral values give four explicit linear inequalities for complete positivity via Choi’s criterion."
+        },
+        "zh": {
+          "statement": "对任意正整数 $n_1,n_2$ 和任意 $\\lambda_{01},\\lambda_{10},\\lambda_{11}\\in\\mathbb C$，在 $M_{n_1}(\\mathbb C)\\otimes M_{n_2}(\\mathbb C)$ 上定义保单位元的乘积酉等变映射 $\\Phi$。\n\n$$\nD_i(X)=\\frac{\\operatorname{tr}(X)}{n_i}I_{n_i},\\qquad Q_i=\\operatorname{id}-D_i,\n$$\n$$\n\\Phi=D_1\\otimes D_2+\\lambda_{01}D_1\\otimes Q_2+\n\\lambda_{10}Q_1\\otimes D_2+\\lambda_{11}Q_1\\otimes Q_2.\n$$\n\n以 $\\{1,\\ldots,n_1\\}\\times\\{1,\\ldots,n_2\\}$ 中的指标对为下标，记标准矩阵单位为 $E_{pq}$，取未归一化的 Choi 矩阵\n\n$$\nC_\\Phi=\\sum_{p,q}E_{pq}\\otimes\\Phi(E_{pq}).\n$$\n\n令 $a=n_1^2-1$、$b=n_2^2-1$，并定义\n\n$$\n\\begin{aligned}\ne_1&=\\frac{1+b\\lambda_{01}+a\\lambda_{10}+ab\\lambda_{11}}{n_1n_2},\\\\\ne_2&=\\frac{1+b\\lambda_{01}-\\lambda_{10}-b\\lambda_{11}}{n_1n_2},\\\\\ne_3&=\\frac{1-\\lambda_{01}+a\\lambda_{10}-a\\lambda_{11}}{n_1n_2},\\\\\ne_4&=\\frac{1-\\lambda_{01}-\\lambda_{10}+\\lambda_{11}}{n_1n_2}.\n\\end{aligned}\n$$\n\n证明下列特征多项式恒等式。\n\n$$\n\\operatorname{charpoly}(C_\\Phi)(t)\n=(t-e_1)(t-e_2)^a(t-e_3)^b(t-e_4)^{ab}.\n$$\n\n四个谱值分别贡献代数重数 $1,a,b,ab$。谱值重合时重数相加，指数为零的因子不贡献根。",
+          "title": "乘积酉等变映射的 Choi 谱（García-Velo–Ibort 评注 V.2）",
+          "value": "系数为实数且两个因子维数均至少为二时，由 Choi 判据，四个谱值给出判断完全正性的四条显式线性不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. García-Velo",
+          "A. Ibort"
+        ],
+        "locator": "§ V.C, Remark V.2, printed and PDF p. 32, conjectures the formulas in Lemma V.8, Eqs. (38)–(41), p. 29.",
+        "path": "README.md",
+        "prior_credit": "García-Velo and Ibort give the four spectral values and multiplicities for n₁,n₂ ∈ {2,3} in Lemma V.8 and conjecture their extension in Remark V.2. The pinned TrureTuring declaration proves the characteristic-polynomial identity for all positive factor dimensions and complex coefficients.",
+        "revision": "68073f3ae9bb3a64d9f1ae5292bdf8ec6f7ad283",
+        "sha256": "860fa570c5685146070344172ba2e4d16a3702673f533d2c85d0f543a3ed5f0d"
+      },
+      "state": "preparing",
+      "target_digest": "43ab8c4d1426a3d5e82ddbc84946bbd0021600e3b4a7ed0dd8ae39312e45bb3d"
+    }
+  }
 }
