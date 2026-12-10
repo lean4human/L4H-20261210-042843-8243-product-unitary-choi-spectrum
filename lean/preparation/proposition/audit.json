@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal dimensions and one-dimensional factors are allowed. Both dimension casts are nonzero in ℂ.",
+      "clause": "quantifiers",
+      "conclusion": "The equality of characteristic polynomials is asserted for every tuple satisfying the two bounds.",
+      "definitions": "Each dimension determines one full complex matrix algebra, and the weights are those of sectors 01, 10 and 11.",
+      "dependencies": "The binders use natural numbers, complex scalars and the finite matrix types indexed by the two dimensions.",
+      "hypotheses": "The separate inequalities 1 ≤ n₁ and 1 ≤ n₂ impose positivity. The weight of the scalar-scalar sector is fixed at one for unitality.",
+      "nonvacuity": "The dimensions n₁ = n₂ = 2 and all three free weights zero give a permitted tuple.",
+      "quantifiers": "The two natural dimensions and the three independent complex weights are universally quantified.",
+      "scope_and_credit": "Remark V.2 proposes the general spectrum in the paper’s Hermiticity-preserving setting. The arbitrary complex weights and positive dimensions are the explicit TrureTuring extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one Dᵢ acts as the identity operation and Qᵢ acts as zero.",
+      "clause": "local-projections",
+      "conclusion": "The two Lean definitions implement Dᵢ and Qᵢ on their respective factors.",
+      "definitions": "The scalar component is the trace divided by the dimension times the identity matrix. Subtraction from the input gives the traceless component.",
+      "dependencies": "Mathlib supplies Matrix.trace, the complex cast of the dimension, the identity matrix and scalar multiplication.",
+      "hypotheses": "The dimension used for each normalization is positive by the enclosing quantifiers.",
+      "nonvacuity": "On the identity matrix the normalized trace is one. On a trace-zero matrix Qᵢ returns the original matrix.",
+      "quantifiers": "The two local operations apply in each positive dimension to any matrix of that order.",
+      "scope_and_credit": "The scalar and traceless splitting is the one in Eqs. (27)–(31), with Eq. (28) fixing the normalization by both factor dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If one factor is one-dimensional, every term using its traceless part vanishes. Equal dimensions are included.",
+      "clause": "sector-action",
+      "conclusion": "The weights appear on D₁⊗Q₂, Q₁⊗D₂ and Q₁⊗Q₂ in the order 01, 10 and 11.",
+      "definitions": "Matrix.single constructs the local units from the first and second components of p and q. Kronecker products combine their projected images.",
+      "dependencies": "The target uses Mathlib matrix units, matrix Kronecker products and scalar multiplication to specify the image of the spanning product units.",
+      "hypotheses": "The 00 weight is one by unital normalization, and the other weights are free complex scalars.",
+      "nonvacuity": "Setting all three free weights to zero gives the scalar-scalar projection, which sends the full identity to itself.",
+      "quantifiers": "The product matrix units range over both indices independently for each pair of dimensions and tuple of weights.",
+      "scope_and_credit": "The sector order and unital normalization come from Theorem V.6 and Lemma V.6. Lemma V.7 identifies real weights in the paper’s nondegenerate Hermiticity-preserving setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-dimensional factor has a single index. When both factors have dimension one the Choi matrix has order one.",
+      "clause": "choi-matrix",
+      "conclusion": "The characteristic polynomial on the left is computed from the unnormalized Choi sum of the same map.",
+      "definitions": "Matrix.single p q 1 is the product matrix unit. Its tensor position comes first and its image under the sector map comes second.",
+      "dependencies": "The finite sums, matrix units and Kronecker products build the square complex matrix on which Mathlib Matrix.charpoly operates.",
+      "hypotheses": "The summands use the same dimensions and weights throughout, with no scalar factor normalizing the Choi matrix.",
+      "nonvacuity": "Every positive dimension pair gives a nonempty product basis. Taking all three weights equal to one gives the identity map in that basis.",
+      "quantifiers": "Both p and q are summed over all of Fin n₁ × Fin n₂ for every allowed tuple of parameters.",
+      "scope_and_credit": "Grouping the indices of Eᵢⱼ⊗Fₖₗ in the sum before Eq. (37) produces the frozen matrix-unit convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either dimension is one, terms involving its traceless component disappear because the corresponding a or b is zero.",
+      "clause": "root-e1",
+      "conclusion": "The first factor X − C e₁ has implicit exponent one, providing a single contribution to algebraic multiplicity.",
+      "definitions": "The numerator is 1 + bλ₀₁ + aλ₁₀ + abλ₁₁ and the denominator is n₁n₂.",
+      "dependencies": "The scalar arithmetic is complex, Polynomial.C embeds the scalar and Polynomial.X provides the indeterminate.",
+      "hypotheses": "The dimension bounds make the complex denominator nonzero for every choice of weights.",
+      "nonvacuity": "When all three weights are zero this factor has root 1/(n₁n₂), with a contribution in every positive dimension.",
+      "quantifiers": "The first scalar is defined for every positive pair of dimensions and all three complex coefficients.",
+      "scope_and_credit": "Lemma V.8, Eq. (38) supplies the numerator and multiplicity one. The fixed TrureTuring claim covers general dimensions and complex weights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n₁ = 1 this factor has power zero. When n₂ = 1 the scalar terms with b disappear.",
+      "clause": "root-e2",
+      "conclusion": "The second factor X − C e₂ contributes the first factor’s dimension squared minus one to algebraic multiplicity.",
+      "definitions": "The numerator is 1 + bλ₀₁ − λ₁₀ − bλ₁₁ over n₁n₂, and a = n₁² − 1 is the exponent.",
+      "dependencies": "The root uses complex arithmetic and Polynomial.C. The exponent uses the first natural-number dimension.",
+      "hypotheses": "The lower bounds make the complex denominator nonzero. The exponent is a natural number.",
+      "nonvacuity": "At n₁ = 2 this factor contributes multiplicity three, even when its root coincides with another root.",
+      "quantifiers": "The second scalar is defined for both positive dimensions and for all three complex parameters.",
+      "scope_and_credit": "Lemma V.8, Eq. (39) supplies the signed numerator and the first-factor multiplicity. The fixed claim gives the general expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n₂ = 1 this factor has power zero. When n₁ = 1 the terms multiplied by a vanish in its scalar.",
+      "clause": "root-e3",
+      "conclusion": "The third factor X − C e₃ contributes the second factor’s dimension squared minus one to algebraic multiplicity.",
+      "definitions": "The numerator is 1 − λ₀₁ + aλ₁₀ − aλ₁₁ over n₁n₂, and b = n₂² − 1 is the exponent.",
+      "dependencies": "The scalar is a complex number embedded by Polynomial.C. Natural powers give the exponent from the second dimension.",
+      "hypotheses": "The positive dimensions give a nonzero complex denominator and a well-defined natural exponent.",
+      "nonvacuity": "At n₂ = 2 the factor contributes multiplicity three, regardless of any coincidences of displayed values.",
+      "quantifiers": "The third scalar is defined for every positive dimension pair and every tuple of complex weights.",
+      "scope_and_credit": "Lemma V.8, Eq. (40) supplies the signed numerator and the second-factor multiplicity. The fixed claim gives the general expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either dimension being one makes the entire exponent zero, hence this polynomial factor equals one.",
+      "clause": "root-e4",
+      "conclusion": "The fourth factor X − C e₄ contributes the product (n₁² − 1)(n₂² − 1) to algebraic multiplicity.",
+      "definitions": "The numerator is 1 − λ₀₁ − λ₁₀ + λ₁₁ divided by n₁n₂, and the exponent is ab.",
+      "dependencies": "Polynomial.C embeds the complex scalar, and multiplication of the two natural exponents specifies the polynomial power.",
+      "hypotheses": "The denominator is nonzero by positivity and both factors of the exponent are natural numbers.",
+      "nonvacuity": "At dimensions (2,2) the exponent is nine, matching the original small case.",
+      "quantifiers": "The fourth scalar uses the same two universally quantified dimensions and three complex weights.",
+      "scope_and_credit": "Lemma V.8, Eq. (41) supplies the fourth root and the product multiplicity. The fixed claim covers all positive dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident roots add their multiplicities. A power zero contributes the constant polynomial one. At dimensions (1,1) the identity reads charpoly = t − 1.",
+      "clause": "characteristic-polynomial",
+      "conclusion": "The four factors have exponents 1, a, b and ab. The total degree is (1+a)(1+b) = (n₁n₂)², the order of the Choi matrix.",
+      "definitions": "Polynomial.X and Polynomial.C express each t minus a scalar. Matrix.charpoly computes the polynomial from the Choi sum.",
+      "dependencies": "The target is a polynomial equality over ℂ in Mathlib. The pinned solution bridges the two forms of the matrix-unit image.",
+      "hypotheses": "The stipulated map is unital by its scalar-scalar weight and uses the unnormalized Choi convention. The equality permits coincident values.",
+      "nonvacuity": "The tuple of three zero weights gives coincident displayed values for every allowed dimension, and the factorization still specifies their combined multiplicity.",
+      "quantifiers": "The polynomial equality is for all two positive dimensions and all three complex weights.",
+      "scope_and_credit": "Remark V.2 conjectures the spectrum from Lemma V.8. The frozen statement affirms it with algebraic multiplicities and the documented positive-dimensional complex extension.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eccedbb8caaf50f532469afc9778ca7b50ae5effd16c492d24276007db2a2b23",
+  "repository": "lean4human/L4H-20261210-042843-8243-product-unitary-choi-spectrum",
+  "reviewer_operation": "site-review-XQcpUJOIBaY09dX700Vf2NUm_c7HosEDvUwbdTStz_w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README gives the positive dimensions and arbitrary complex weights, the trace and traceless projections, the four weighted sectors, the Choi convention, the four explicit eigenvalues and the desired polynomial identity with algebraic multiplicities. The frozen Target contains each of these obligations. Eqs. (27)–(31) and Theorem V.6 fix the model, the sum before Eq. (37) fixes the Choi convention, Lemma V.8 gives the four values and multiplicities in the small cases, and Remark V.2 extends the question to the general spectrum. The registered extension to complex weights and dimension one is explicit, and the factorization accounts for root coincidences and absent sectors.",
+  "source_digest": "860fa570c5685146070344172ba2e4d16a3702673f533d2c85d0f543a3ed5f0d",
+  "target_id": "proposition"
+}
