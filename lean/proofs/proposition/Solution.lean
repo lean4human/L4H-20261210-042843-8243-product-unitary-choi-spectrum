@@ -29,6 +29,7 @@ theorem wishpool_solution : wishpool_target_prop := by
   have h := D5.S3.Quantum.QuantumChannels.ProductUnitaryChoiSpectrum.result
   unfold D5.S3.Quantum.QuantumChannels.ProductUnitaryChoiSpectrum.claim at h
   simpa only [phi, LinearMap.add_apply, LinearMap.smul_apply, puChoiKronOnUnits,
-    compl, LinearMap.sub_apply, LinearMap.id_apply, depol, LinearMap.coe_mk, AddHom.coe_mk,
+    D5.S3.Quantum.QuantumChannels.ProductUnitaryChoiSpectrum.compl,
+    LinearMap.sub_apply, LinearMap.id_apply, depol, LinearMap.coe_mk, AddHom.coe_mk,
     puChoiImageOnUnit, puChoiDepolarizingPart, puChoiTracelessPart] using
     h n₁ n₂ hn₁ hn₂ l₀₁ l₁₀ l₁₁
